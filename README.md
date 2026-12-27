@@ -12,7 +12,18 @@ Python 3.10+ with no external dependencies. Use a UTF-8 terminal.
 
 The baseline applies Unicode NFKC and case folding. The second index also removes tatweel and common vowel marks, folds alef variants and alif maqsura, and converts Arabic-Indic digits. For example, `اعدادات` now matches `إعدادات`. Folding can merge distinct words such as `على` and `علي`.
 
-## Reproduce the example
+## Real questions: TyDi QA
+
+```sh
+python -m pip install pyarrow==27.0.0
+python tydi.py
+```
+
+Use Python 3.12. The script downloads the [TyDi QA Gold Passage validation split](https://huggingface.co/datasets/google-research-datasets/tydiqa) and checks its SHA-256 digest. It selects Arabic questions, indexes distinct Wikipedia passages, and treats the annotated context for each question as its target. Exact duplicate passages share a document ID. The index contains no question text or answer labels.
+
+This is a derived retrieval task on a small pool of known passages. Other passages may also answer a question. The metrics measure recovery of the annotated passage, separate from the official question-answering scores. Source: Clark et al., [TyDi QA](https://aclanthology.org/2020.tacl-1.30/).
+
+## Synthetic spelling examples
 
 The eight fictional campus notices and nine hand-written queries deliberately test spelling variants. Each query has one relevant document. Hit@1 measures first-place matches. MRR@5 averages reciprocal ranks, assigning zero to misses.
 
