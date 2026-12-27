@@ -12,5 +12,17 @@ jobs:
       - run: python search.py --evaluate queries.json
       - if: github.event_name == 'workflow_dispatch'
         run: |
-          python -m pip install pyarrow==27.0.0
-          python tydi.py
+          python -m pip install pyarrow==27.0.0 -r requirements-api.txt
+          python tydi.py --hybrid > metrics.json
+          cat metrics.json
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-metrics
+          path: metrics.json
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t arabic-search .
+      - run: docker run --rm arabic-search python check_api.py

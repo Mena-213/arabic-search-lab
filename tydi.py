@@ -12,7 +12,7 @@ from search import Index, evaluate
 URL = "https://huggingface.co/datasets/google-research-datasets/tydiqa/resolve/da78f23f9119363459acbaf46bf89426ff26c259/secondary_task/validation-00000-of-00001.parquet"
 
 
-def main():
+def dataset():
     path = Path("validation.parquet")
     if not path.exists():
         tmp = path.with_suffix(".part")
@@ -27,11 +27,24 @@ def main():
             key = docs.setdefault(row["context"], row["id"])
             cases.append({"query": row["question"], "relevant": key})
     corpus = [{"id": key, "text": text} for text, key in docs.items()]
-    print(json.dumps({
+    return corpus, cases
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--hybrid", action="store_true")
+    args = parser.parse_args()
+    corpus, cases = dataset()
+    metrics = {
         "passages": len(corpus),
         "baseline": evaluate(Index(corpus, False), cases),
         "normalized": evaluate(Index(corpus), cases),
-    }, indent=2))
+    }
+    if args.hybrid:
+        from service import Hybrid
+        metrics["hybrid"] = evaluate(Hybrid(corpus), cases)
+    print(json.dumps(metrics, indent=2))
 
 
 if __name__ == "__main__":

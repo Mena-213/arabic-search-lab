@@ -1,0 +1,7 @@
+*
+!requirements-api.txt
+!service.py
+!search.py
+!docs.json
+!queries.json
+!check_api.py
