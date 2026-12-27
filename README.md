@@ -14,6 +14,15 @@ The baseline applies Unicode NFKC and case folding. The second index also remove
 
 ## Real questions: TyDi QA
 
+[Benchmark run](https://github.com/Mena-213/arabic-search-lab/actions/runs/52132089793) on 921 questions and 842 unique passages:
+
+| BM25 index | Hit@1 | MRR@5 |
+| --- | ---: | ---: |
+| Baseline | 74.05% | 0.7913 |
+| Arabic normalization | 76.44% | 0.8150 |
+
+Normalization put the annotated passage first for 22 additional questions overall. To reproduce on GitHub, choose **Actions → Tests → Run workflow**.
+
 ```sh
 python -m pip install pyarrow==27.0.0
 python tydi.py
