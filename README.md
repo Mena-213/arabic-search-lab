@@ -44,6 +44,9 @@ By default the answer quotes the top passage and returns its ID and text. For ge
 | --- | ---: | ---: |
 | Baseline | 74.05% | 0.7913 |
 | Arabic normalization | 76.44% | 0.8150 |
+| Normalized BM25 + E5 | 85.45% | 0.9004 |
+
+The [hybrid run](https://github.com/Mena-213/arabic-search-lab/actions/runs/52137217755) placed the annotated passage first for 787 of 921 questions, compared with 704 for normalized BM25. This closed collection contains only validation passages.
 
 Normalization put the annotated passage first for 22 additional questions overall. To reproduce on GitHub, choose **Actions → Tests → Run workflow**.
 
@@ -52,7 +55,7 @@ python -m pip install pyarrow==27.0.0
 python tydi.py
 ```
 
-For the three-way comparison install the API dependencies and run `python tydi.py --hybrid`. A manual GitHub Actions run saves `metrics.json` as an artifact. Pushes run the CLI tests and a Docker API check. The table reports BM25 retrieval only. Generation quality is unmeasured.
+For the three-way comparison install the API dependencies and run `python tydi.py --hybrid`. A manual GitHub Actions run saves `metrics.json` and `comparison.html` as artifacts. Pushes run the CLI tests and a Docker API check. Generation quality is unmeasured.
 
 Use Python 3.12. The script downloads the [TyDi QA Gold Passage validation split](https://huggingface.co/datasets/google-research-datasets/tydiqa) and checks its SHA-256 digest. It selects Arabic questions, indexes distinct Wikipedia passages, and treats the annotated context for each question as its target. Exact duplicate passages share a document ID. The index contains no question text or answer labels.
 
