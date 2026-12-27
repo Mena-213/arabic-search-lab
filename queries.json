@@ -1,0 +1,11 @@
+[
+  {"query":"اغسطس","relevant":"admissions"},
+  {"query":"الساعـة 8","relevant":"library"},
+  {"query":"اعدادات","relevant":"email"},
+  {"query":"اقساط","relevant":"fees"},
+  {"query":"طلب السكن","relevant":"housing"},
+  {"query":"الكتب 14","relevant":"loans"},
+  {"query":"ينشر","relevant":"exams"},
+  {"query":"كشف الدرجات","relevant":"transcript"},
+  {"query":"مصاريف","relevant":"fees"}
+]
